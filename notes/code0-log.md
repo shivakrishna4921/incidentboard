@@ -1,6 +1,6 @@
-# CodeZero review log
+# # Code0 review log
 
-## 2026-07-11 — Client race-condition / state-sync review: IncidentList.jsx & IncidentDetail.jsx
+## 2026-12-11 — Client race-condition / state-sync review: IncidentList.jsx & IncidentDetail.jsx
 
 Reviewed (read-only; no client code changed):
 - `client/src/pages/IncidentList.jsx`, `client/src/pages/IncidentDetail.jsx`
@@ -176,3 +176,9 @@ runner configured for the client).
 5. Findings 5-7 — stale-on-error display, debounce, create visibility.
 
 No client code was changed in this review.
+
+### Follow-up: 
+
+Findings 1 and 2 were fixed in commit fc7fec3 (AbortController + status lock). 
+
+Findings 3-7 remain open and are listed as known limitations in the README
