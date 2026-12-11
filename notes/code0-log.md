@@ -1,4 +1,4 @@
-# # Code0 review log
+# Code0 review log
 
 ## 2026-12-11 — Client race-condition / state-sync review: IncidentList.jsx & IncidentDetail.jsx
 
