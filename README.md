@@ -21,7 +21,7 @@
 
 | Layer | Technology | Purpose |
 | :--- | :--- | :--- |
-| **Frontend** | React 18, Vite, React Router, Axios | Responsive SPA, protected routing, API interceptors |
+| **Frontend** | React 19, Vite, React Router, Axios | Responsive SPA, protected routing, API interceptors |
 | **Backend** | Node.js 20, Express 5 | Layered REST API (`routes` -> `controllers` -> `services` -> `models`) |
 | **Database** | MongoDB, Mongoose | Document modeling, indexes, `$facet` dashboard aggregation |
 | **Auth & Security** | JWT (`jsonwebtoken`), `bcryptjs`, Helmet, CORS | Stateless token auth, password hashing, HTTP headers |
@@ -197,3 +197,7 @@ I used the **Code0 (`frigga.code0`)** VS Code extension during planning, service
 - Multi-document MongoDB transactions are omitted so the app runs out-of-the-box on standalone MongoDB instances without replica-set configuration.
 - Search uses escaped case-insensitive regex matching on `title` rather than a full-text search index.
 - Real-time WebSocket push updates and external Slack/email webhooks are out of scope for this version.
+- **Pagination:** the server does not clamp out-of-range page numbers, and the list can briefly show stale page info while a new filter loads.
+- **Search and service filters** fire a request on every keystroke (no debounce).
+- **Error states:** a failed list fetch keeps old items on screen with no retry button, and a failed reload after a successful save on the detail page clears the view instead of showing a retry.
+- **Create under active filters:** a new incident may not appear in the list if it doesn't match the filters currently applied.
