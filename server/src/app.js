@@ -4,6 +4,8 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const env = require('./config/env');
 const authRoutes = require('./routes/auth.routes');
+const incidentRoutes = require('./routes/incident.routes');
+const statsRoutes = require('./routes/stats.routes');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -21,6 +23,8 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/incidents', incidentRoutes);
+app.use('/api/stats', statsRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
