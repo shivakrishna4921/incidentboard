@@ -10,17 +10,9 @@ import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
 import IncidentList from './pages/IncidentList';
 import IncidentDetail from './pages/IncidentDetail';
-
-const Placeholder = ({ title }) => (
-  <div className="container">
-    <div className="card">
-      <h2>{title}</h2>
-      <p className="muted">Ready for Stage 5 &amp; 6 components.</p>
-    </div>
-  </div>
-);
 
 function IncidentDetailRoute() {
   const { id } = useParams();
@@ -39,7 +31,7 @@ export default function App() {
             path="/dashboard"
             element={
               <ProtectedRoute>
-                <Placeholder title="Dashboard" />
+                <Dashboard />
               </ProtectedRoute>
             }
           />
