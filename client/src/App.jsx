@@ -1,9 +1,17 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useParams,
+} from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import IncidentList from './pages/IncidentList';
+import IncidentDetail from './pages/IncidentDetail';
 
 const Placeholder = ({ title }) => (
   <div className="container">
@@ -13,6 +21,11 @@ const Placeholder = ({ title }) => (
     </div>
   </div>
 );
+
+function IncidentDetailRoute() {
+  const { id } = useParams();
+  return <IncidentDetail key={id} />;
+}
 
 export default function App() {
   return (
@@ -34,7 +47,15 @@ export default function App() {
             path="/incidents"
             element={
               <ProtectedRoute>
-                <Placeholder title="Incidents" />
+                <IncidentList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/incidents/:id"
+            element={
+              <ProtectedRoute>
+                <IncidentDetailRoute />
               </ProtectedRoute>
             }
           />
